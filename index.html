@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>셀러·프리랜서 마진 계산기</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --card: #ffffff;
+    --card-2: #fbfaf7;
+    --ink: #18181b;
+    --muted: #6b6b70;
+    --line: #e6e2d8;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f1;
+    --warn: #b45309;
+    --danger: #dc2626;
+    --shadow: 0 2px 10px rgba(24, 24, 27, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121316;
+      --card: #1b1d22;
+      --card-2: #22252b;
+      --ink: #f4f4f5;
+      --muted: #a1a1aa;
+      --line: #2e323b;
+      --accent: #2dd4bf;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 14px;
+  }
+  .mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .mode-btn.active {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 700px) {
+    .grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: start;
+    }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.01em;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--card-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .field {
+    margin-bottom: 12px;
+  }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .field label span.hint {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .input-box {
+    display: flex;
+    align-items: center;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 0 12px;
+  }
+  .input-box:focus-within {
+    border-color: var(--accent);
+  }
+  .input-box input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 10px 0;
+    outline: none;
+    text-align: right;
+  }
+  .unit {
+    margin-left: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .qbtn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .toggle-row input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+  }
+  .hero-result {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .hero-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-badge {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .hero-amount {
+    margin-top: 4px;
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .hero-amount.negative { color: var(--danger); }
+  .receipt {
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+  }
+  .r-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    padding: 5px 0;
+  }
+  .r-row .k { color: var(--muted); }
+  .r-row .v {
+    font-family: "JetBrains Mono", "Pretendard", monospace;
+    font-weight: 700;
+  }
+  .r-row.total {
+    border-top: 1px solid var(--line);
+    margin-top: 6px;
+    padding-top: 10px;
+    font-size: 14px;
+  }
+  .note {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .bar {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+    display: flex;
+    margin: 10px 0 4px;
+  }
+  .bar-profit { background: var(--accent); }
+  .bar-cost { background: #64748b; }
+  .bar-fee { background: #f59e0b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>💸 셀러·프리랜서 마진 계산기</h1>
+      <p class="sub">수수료·결제망·부가세까지 뺀 실제 정산금과 순수익을 바로 계산해요.</p>
+    </div>
+  </header>
+
+  <div class="mode-tabs">
+    <button class="mode-btn active" data-mode="forward">판매가 → 실수령 계산</button>
+    <button class="mode-btn" data-mode="reverse">목표 순수익 → 판매가 역산</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="section-label">플랫폼 선택</div>
+      <div class="chips" id="platformChips">
+        <button class="chip active" data-plat="kmong">크몽</button>
+        <button class="chip" data-plat="smartstore">스마트스토어</button>
+        <button class="chip" data-plat="coupang">쿠팡</button>
+        <button class="chip" data-plat="custom">직접 입력</button>
+      </div>
+
+      <div class="field" id="mainInputField">
+        <label for="mainAmount">
+          <span id="mainInputLabel">판매가</span>
+          <span class="hint" id="mainInputHint">부가세 포함 금액</span>
+        </label>
+        <div class="input-box">
+          <input id="mainAmount" type="number" inputmode="numeric" value="50000" min="0" step="1000" />
+          <span class="unit">원</span>
+        </div>
+        <div class="quick-row">
+          <button class="qbtn" data-add="10000">+1만</button>
+          <button class="qbtn" data-add="30000">+3만</button>
+          <button class="qbtn" data-add="50000">+5만</button>
+          <button class="qbtn" data-add="100000">+10만</button>
+          <button class="qbtn" data-set="0">초기화</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="costAmount">
+          <span>원가 / 외주·제작비</span>
+          <span class="hint">없으면 0원</span>
+        </label>
+        <div class="input-box">
+          <input id="costAmount" type="number" inputmode="numeric" value="0" min="0" step="1000" />
+          <span class="unit">원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="extraAmount">
+          <span>배송비 · 기타 비용</span>
+          <span class="hint">포장·광고비 등</span>
+        </label>
+        <div class="input-box">
+          <input id="extraAmount" type="number" inputmode="numeric" value="0" min="0" step="500" />
+          <span class="unit">원</span>
+        </div>
+      </div>
+
+      <div id="smartstoreOpt" class="toggle-row" style="display:none;">
+        <span>네이버 쇼핑 검색 유입 (+2%) 포함</span>
+        <input type="checkbox" id="naverSearchFee" checked />
+      </div>
+
+      <div id="customRateField" class="field" style="display:none;">
+        <label for="customRate">
+          <span>총 공제 수수료율</span>
+          <span class="hint">부가세 포함 기준</span>
+        </label>
+        <div class="input-box">
+          <input id="customRate" type="number" inputmode="decimal" value="10" min="0" max="90" step="0.1" />
+          <span class="unit">%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="hero-result">
+        <div class="hero-top">
+          <span class="hero-title" id="heroLabel">예상 순수익</span>
+          <span class="hero-badge" id="heroRate">마진율 0%</span>
+        </div>
+        <div class="hero-amount" id="heroAmount">0원</div>
+      </div>
+
+      <div class="bar" aria-hidden="true">
+        <div class="bar-profit" id="barProfit" style="width:70%"></div>
+        <div class="bar-cost" id="barCost" style="width:10%"></div>
+        <div class="bar-fee" id="barFee" style="width:20%"></div>
+      </div>
+
+      <div class="receipt">
+        <div class="r-row">
+          <span class="k" id="rSaleLabel">판매가</span>
+          <span class="v" id="rSale">0원</span>
+        </div>
+        <div class="r-row">
+          <span class="k" id="rFeeLabel">플랫폼 수수료 (부가세 포함)</span>
+          <span class="v" id="rFee">-0원</span>
+        </div>
+        <div class="r-row">
+          <span class="k">예상 정산입금액</span>
+          <span class="v" id="rPayout">0원</span>
+        </div>
+        <div class="r-row">
+          <span class="k">원가 + 기타 비용</span>
+          <span class="v" id="rCost">-0원</span>
+        </div>
+        <div class="r-row total">
+          <span class="k">최종 순수익</span>
+          <span class="v" id="rProfit">0원</span>
+        </div>
+      </div>
+
+      <p class="note" id="platNote"></p>
+    </section>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+
+  const store = {
+    get(k, fallback) {
+      try {
+        const v = localStorage.getItem("margin_calc_" + k);
+        return v === null ? fallback : v;
+      } catch { return fallback; }
+    },
+    set(k, v) {
+      try { localStorage.setItem("margin_calc_" + k, String(v)); } catch {}
+    }
+  };
+
+  let mode = store.get("mode", "forward");
+  let plat = store.get("plat", "kmong");
+
+  function calcFee(platform, price) {
+    if (price <= 0) return { fee: 0, note: "" };
+    if (platform === "kmong") {
+      // 크몽 구간별 서비스 이용료: 50만 이하 16.4%, 50~200만 9.4%, 200만 초과 4.4% + 결제망 3.3%, 합계의 부가세 10%
+      let serviceFee = 0;
+      if (price <= 500000) {
+        serviceFee = price * 0.164;
+      } else if (price <= 2000000) {
+        serviceFee = 500000 * 0.164 + (price - 500000) * 0.094;
+      } else {
+        serviceFee = 500000 * 0.164 + 1500000 * 0.094 + (price - 2000000) * 0.044;
+      }
+      const pgFee = price * 0.033;
+      const base = serviceFee + pgFee;
+      const total = base * 1.1;
+      const pct = (total / price * 100).toFixed(1);
+      return {
+        fee: total,
+        note: `크몽 기준(총 약 ${pct}% 공제): 구간별 서비스 이용료(16.4% / 9.4% / 4.4%) + 결제망 이용료 3.3% + 수수료 부가세 10%`
+      };
+    }
+    if (platform === "smartstore") {
+      const searchOn = $("naverSearchFee").checked;
+      const rate = 0.0363 + (searchOn ? 0.02 : 0);
+      const total = price * rate;
+      return {
+        fee: total,
+        note: `스마트스토어 기준(${(rate * 100).toFixed(2)}%): 주문관리수수료 약 3.63%(영세·일반 기준 상이)${searchOn ? " + 쇼핑 검색 유입 2%" : ""}`
+      };
+    }
+    if (platform === "coupang") {
+      const rate = 0.108;
+      const total = price * rate;
+      return {
+        fee: total,
+        note: "쿠팡 마켓플레이스 평균 약 10.8% 기준(카테고리·부가세 여부에 따라 실제 수수료가 다를 수 있어요)."
+      };
+    }
+    const r = Math.max(0, Math.min(90, Number($("customRate").value) || 0)) / 100;
+    return {
+      fee: price * r,
+      note: `직접 입력한 총 공제 수수료율 ${(r * 100).toFixed(1)}% 기준이에요.`
+    };
+  }
+
+  function solvePriceForProfit(platform, targetProfit, totalCost) {
+    // 이진 탐색으로 목표 순수익에 맞는 판매가 계산
+    let lo = 0, hi = Math.max(100000, (targetProfit + totalCost) * 5 + 100000);
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      const { fee } = calcFee(platform, mid);
+      const profit = mid - fee - totalCost;
+      if (profit < targetProfit) lo = mid;
+      else hi = mid;
+    }
+    return Math.ceil(hi / 100) * 100;
+  }
+
+  function render() {
+    document.querySelectorAll(".mode-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.mode === mode);
+    });
+    document.querySelectorAll("#platformChips .chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.plat === plat);
+    });
+    $("smartstoreOpt").style.display = plat === "smartstore" ? "flex" : "none";
+    $("customRateField").style.display = plat === "custom" ? "block" : "none";
+
+    const mainVal = Math.max(0, Number($("mainAmount").value) || 0);
+    const costVal = Math.max(0, Number($("costAmount").value) || 0);
+    const extraVal = Math.max(0, Number($("extraAmount").value) || 0);
+    const totalCost = costVal + extraVal;
+
+    let salePrice = mainVal;
+    if (mode === "reverse") {
+      $("mainInputLabel").textContent = "목표 순수익";
+      $("mainInputHint").textContent = "수수료·비용 다 빼고 남길 돈";
+      salePrice = solvePriceForProfit(plat, mainVal, totalCost);
+    } else {
+      $("mainInputLabel").textContent = "판매가";
+      $("mainInputHint").textContent = "부가세 포함 금액";
+    }
+
+    const { fee, note } = calcFee(plat, salePrice);
+    const payout = salePrice - fee;
+    const profit = payout - totalCost;
+    const marginPct = salePrice > 0 ? (profit / salePrice) * 100 : 0;
+
+    if (mode === "reverse") {
+      $("heroLabel").textContent = "추천 판매가 (100원 단위)";
+      $("heroAmount").textContent = fmt(salePrice);
+      $("heroAmount").classList.remove("negative");
+      $("heroRate").textContent = `마진율 ${marginPct.toFixed(1)}%`;
+    } else {
+      $("heroLabel").textContent = "예상 순수익";
+      $("heroAmount").textContent = fmt(profit);
+      $("heroAmount").classList.toggle("negative", profit < 0);
+      $("heroRate").textContent = `마진율 ${marginPct.toFixed(1)}%`;
+    }
+
+    $("rSale").textContent = fmt(salePrice);
+    $("rFee").textContent = "-" + fmt(fee);
+    $("rPayout").textContent = fmt(payout);
+    $("rCost").textContent = "-" + fmt(totalCost);
+    $("rProfit").textContent = fmt(profit);
+    $("platNote").textContent = note;
+
+    if (salePrice > 0) {
+      const pW = Math.max(0, (profit / salePrice) * 100);
+      const cW = Math.max(0, (totalCost / salePrice) * 100);
+      const fW = Math.max(0, (fee / salePrice) * 100);
+      const sum = pW + cW + fW || 1;
+      $("barProfit").style.width = (pW / sum * 100) + "%";
+      $("barCost").style.width = (cW / sum * 100) + "%";
+      $("barFee").style.width = (fW / sum * 100) + "%";
+    }
+  }
+
+  // Restore saved inputs
+  $("mainAmount").value = store.get("mainAmount", "50000");
+  $("costAmount").value = store.get("costAmount", "0");
+  $("extraAmount").value = store.get("extraAmount", "0");
+  $("customRate").value = store.get("customRate", "10");
+  $("naverSearchFee").checked = store.get("naverSearch", "true") === "true";
+
+  document.querySelectorAll(".mode-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      mode = b.dataset.mode;
+      store.set("mode", mode);
+      render();
+    });
+  });
+
+  document.querySelectorAll("#platformChips .chip").forEach((c) => {
+    c.addEventListener("click", () => {
+      plat = c.dataset.plat;
+      store.set("plat", plat);
+      render();
+    });
+  });
+
+  document.querySelectorAll(".qbtn").forEach((b) => {
+    b.addEventListener("click", () => {
+      const cur = Number($("mainAmount").value) || 0;
+      const next = b.dataset.set !== undefined ? Number(b.dataset.set) : cur + Number(b.dataset.add);
+      $("mainAmount").value = next;
+      store.set("mainAmount", next);
+      render();
+    });
+  });
+
+  ["mainAmount", "costAmount", "extraAmount", "customRate"].forEach((id) => {
+    $(id).addEventListener("input", () => {
+      store.set(id, $(id).value);
+      render();
+    });
+  });
+
+  $("naverSearchFee").addEventListener("change", () => {
+    store.set("naverSearch", $("naverSearchFee").checked);
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
