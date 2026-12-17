@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>배송비·포장비·반품비까지 넣은 손익분기 판매가 계산</title>
+<meta name="description" content="포장 400원, 택배 2,800원, 반품률 10%가 15,000원 상품의 마진율을 26.8%에서 22.0%로 떨어뜨립니다. 손익분기 판매가 공식(10,440원), 반품 기대 손실 계산, 무료배송과 유료배송의 수수료 차이, 묶음 판매 효과를 정리했습니다." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="author" content="셀러·프리랜서 마진 계산기" />
+<link rel="canonical" href="https://raylee123456.github.io/seller-margin-calc/guides/shipping-breakeven.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="셀러·프리랜서 마진 계산기" />
+<meta property="og:title" content="배송비·포장비·반품비까지 넣은 손익분기 판매가 계산" />
+<meta property="og:description" content="포장 400원, 택배 2,800원, 반품률 10%가 15,000원 상품의 마진율을 26.8%에서 22.0%로 떨어뜨립니다. 손익분기 판매가 공식(10,440원), 반품 기대 손실 계산, 무료배송과 유료배송의 수수료 차이, 묶음 판매 효과를 정리했습니다." />
+<meta property="og:url" content="https://raylee123456.github.io/seller-margin-calc/guides/shipping-breakeven.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="배송비·포장비·반품비까지 넣은 손익분기 판매가 계산" />
+<meta name="twitter:description" content="포장 400원, 택배 2,800원, 반품률 10%가 15,000원 상품의 마진율을 26.8%에서 22.0%로 떨어뜨립니다. 손익분기 판매가 공식(10,440원), 반품 기대 손실 계산, 무료배송과 유료배송의 수수료 차이, 묶음 판매 효과를 정리했습니다." />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"배송비·포장비·반품비까지 넣은 손익분기 판매가 계산","name":"배송비·포장비·반품비까지 넣은 손익분기 판매가 계산","description":"포장 400원, 택배 2,800원, 반품률 10%가 15,000원 상품의 마진율을 26.8%에서 22.0%로 떨어뜨립니다. 손익분기 판매가 공식(10,440원), 반품 기대 손실 계산, 무료배송과 유료배송의 수수료 차이, 묶음 판매 효과를 정리했습니다.","inLanguage":"ko-KR","url":"https://raylee123456.github.io/seller-margin-calc/guides/shipping-breakeven.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://raylee123456.github.io/seller-margin-calc/guides/shipping-breakeven.html"},"datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"셀러·프리랜서 마진 계산기"},"publisher":{"@type":"Organization","name":"셀러·프리랜서 마진 계산기"},"articleSection":"배송·반품"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://raylee123456.github.io/seller-margin-calc/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://raylee123456.github.io/seller-margin-calc/guides/index.html"},{"@type":"ListItem","position":3,"name":"배송비·포장비·반품비까지 넣은 손익분기 판매가 계산","item":"https://raylee123456.github.io/seller-margin-calc/guides/shipping-breakeven.html"}]}</script>
+
+<!-- ────────────────────────────────────────────────────────────────
+     Google AdSense 승인 후 사용할 코드 자리입니다.
+     승인되면 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 발급받은
+     퍼블리셔 ID로 바꿔 주세요. (승인 전에는 어떤 광고 코드도 넣지 않습니다)
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+        crossorigin="anonymous"></script>
+     ──────────────────────────────────────────────────────────────── -->
+</head>
+<body>
+<header class="site-nav"><div class="wrap"><a class="brand" href="../index.html">💸 셀러 마진 계산기</a><a class="nav-link" href="../index.html">계산기</a><a class="nav-link" href="../guides/index.html" aria-current="page">가이드</a><a class="nav-link" href="../about.html">소개</a><a class="nav-link" href="../contact.html">문의</a></div></header>
+<main class="wrap"><article class="article"><div class="crumbs"><a href="../index.html">홈</a> › <a href="../guides/index.html">가이드</a> › <span>배송비·포장비·반품비까지 넣은 손익분기 판매가 계산</span></div><h1 class="art-title">배송비·포장비·반품비까지 넣은 손익분기 판매가 계산</h1><div class="art-meta">기준일 <strong>2026년 12월 17일</strong> · 읽는 시간 약 4분 · <strong>셀러·프리랜서 마진 계산기</strong> 편집</div><p class="lede">15,000원에 팔면 4,000원이 남는다고 계산했는데, 통장을 보면 그렇지 않습니다. 포장비 400원, 택배비 2,800원, 그리고 열 건에 한 번씩 나오는 반품이 그 4,000원을 조용히 먹습니다. <strong>손익분기 판매가는 “원가 ÷ (1−수수료율)”이 아니라, 배송·포장·반품까지 넣은 비용으로 계산해야</strong> 맞습니다.</p>
+
+<div class="toc">
+<p>이 글에서 다루는 것</p>
+<ol>
+<li>원가에 빠지는 네 가지 비용</li>
+<li>손익분기 판매가 공식</li>
+<li>15,000원 상품 실제 손익</li>
+<li>반품률이 마진을 지우는 방식</li>
+<li>무료배송 vs 유료배송</li>
+<li>묶음 판매로 배송비 나누기</li>
+<li>포장비를 줄이는 방법</li>
+</ol>
+</div>
+
+<h2 id="four">원가에 빠지는 네 가지 비용</h2>
+
+<table>
+<thead><tr><th>비용</th><th>성격</th><th>예시</th></tr></thead>
+<tbody>
+<tr><td>상품 원가</td><td>매입·제조</td><td>6,000원</td></tr>
+<tr><td>포장·부자재</td><td>박스, 완충재, 테이프, 동봉 카드</td><td>400원</td></tr>
+<tr><td>배송 부담</td><td>무료배송이면 판매자 부담</td><td>2,800원</td></tr>
+<tr><td>반품 기대 손실</td><td>반품률 × 반품 1건 손실</td><td>722원</td></tr>
+</tbody>
+</table>
+
+<p>이 중에서 가장 많이 빠뜨리는 것이 반품이고, 가장 과소평가하는 것이 포장입니다. 포장 400원은 15,000원 상품의 2.7%지만, 1,000건을 팔면 40만 원입니다. 반품은 아예 계산에 넣지 않는 경우가 많은데, 반품률 10%는 마진율을 5%포인트 가까이 깎습니다.</p>
+
+<h2 id="formula">손익분기 판매가 공식</h2>
+
+<div class="formula">손익분기 판매가 = (원가 + 포장비 + 배송 부담 + 반품 기대 손실) ÷ (1 − 실효 수수료율)</div>
+
+<p>실효 수수료율은 부가세까지 포함한 값입니다. 쿠팡 10.8%라면 10.8% × 1.1 = 11.88%입니다. 이 공식으로 나온 값은 “한 푼도 남기지 않는 가격”이므로, 여기에 목표 이익을 더해 실제 판매가를 정합니다.</p>
+
+<div class="formula">판매가 = 손익분기 판매가 + (목표 순수익 ÷ (1 − 실효 수수료율))</div>
+
+<h2 id="real">15,000원 상품 실제 손익</h2>
+
+<p>원가 6,000원, 포장 400원, 배송 부담 2,800원, 쿠팡 패션잡화(실효 11.88%) 조건입니다.</p>
+
+<table>
+<thead><tr><th>항목</th><th class="num">금액</th><th class="num">판매가 대비</th></tr></thead>
+<tbody>
+<tr><td>판매가</td><td class="num">15,000</td><td class="num">100.0%</td></tr>
+<tr><td>판매 수수료(11.88%)</td><td class="num">−1,782</td><td class="num">11.9%</td></tr>
+<tr><td>상품 원가</td><td class="num">−6,000</td><td class="num">40.0%</td></tr>
+<tr><td>포장·부자재</td><td class="num">−400</td><td class="num">2.7%</td></tr>
+<tr><td>배송비</td><td class="num">−2,800</td><td class="num">18.7%</td></tr>
+<tr><td><strong>순수익</strong></td><td class="num"><strong>4,018</strong></td><td class="num"><strong>26.8%</strong></td></tr>
+</tbody>
+</table>
+
+<p>손익분기 판매가는 (6,000 + 400 + 2,800) ÷ 0.8812 = <strong>10,440원</strong>입니다. 10,400원에 팔면 한 푼도 남지 않습니다. 15,000원은 손익분기보다 4,560원 위에 있고, 그중 수수료를 뺀 4,018원이 실제로 남습니다.</p>
+
+<h2 id="return">반품률이 마진을 지우는 방식</h2>
+
+<p>반품 1건이 발생하면 여러 비용이 동시에 움직입니다. 판매대금은 환불되고, 수수료는 취소 처리되며, 왕복 배송비와 재포장비, 검수·재입고 비용은 판매자가 부담합니다.</p>
+
+<div class="formula">반품 1건 손실 = 왕복 배송비 5,600 + 재포장 400 + 검수·재입고 500 = 6,500원
+반품률 p일 때 판매 1건당 기대 손실 = p ÷ (1 − p) × 6,500원</div>
+
+<p>반품률 10%라면 남는 판매 1건마다 0.111건의 반품이 발생합니다(0.1 ÷ 0.9). 6,500원 × 0.111 = 722원입니다.</p>
+
+<table>
+<thead><tr><th>반품률</th><th class="num">건당 기대 손실</th><th class="num">순수익</th><th class="num">마진율</th></tr></thead>
+<tbody>
+<tr><td>0%</td><td class="num">0</td><td class="num">4,018</td><td class="num">26.8%</td></tr>
+<tr><td>5%</td><td class="num">342</td><td class="num">3,676</td><td class="num">24.5%</td></tr>
+<tr><td>10%</td><td class="num">722</td><td class="num">3,296</td><td class="num">22.0%</td></tr>
+<tr><td>20%</td><td class="num">1,625</td><td class="num">2,393</td><td class="num">16.0%</td></tr>
+</tbody>
+</table>
+
+<p>반품률 20%는 마진율을 26.8%에서 16.0%로 떨어뜨립니다. 반품률이 높은 카테고리(의류·신발)에서 “마진 30%”를 계산했다면, 그 숫자는 실제로 존재하지 않는 값일 수 있습니다.</p>
+
+<div class="callout">
+<strong>반품률을 낮추는 것이 마진을 올리는 가장 빠른 길입니다.</strong> 상세페이지에 실물 사진, 실측 사이즈, 소재감, “이런 점은 아쉬울 수 있습니다”를 미리 쓰면 반품률이 눈에 띄게 줄어듭니다. 반품률 10%를 5%로 낮추면 건당 380원, 1,000건이면 38만 원이 남습니다.
+</div>
+
+<h2 id="shipping">무료배송 vs 유료배송</h2>
+
+<p>같은 상품을 무료배송 15,000원과 유료배송 12,000원 + 배송비 3,000원으로 파는 경우를 비교합니다.</p>
+
+<table>
+<thead><tr><th>방식</th><th class="num">고객 결제</th><th class="num">수수료</th><th class="num">순수익</th></tr></thead>
+<tbody>
+<tr><td>무료배송 15,000원</td><td class="num">15,000</td><td class="num">1,782</td><td class="num">4,018</td></tr>
+<tr><td>유료배송 12,000원 + 배송비 3,000원</td><td class="num">15,000</td><td class="num">1,426 + 배송 수수료 99</td><td class="num">4,275</td></tr>
+</tbody>
+</table>
+
+<p>유료배송이 257원 유리합니다. 상품가에 얹은 3,000원에는 11.88%가 붙지만, 배송비로 받은 3,000원에는 3%만 붙기 때문입니다. 하지만 <strong>유료배송은 전환율이 떨어집니다.</strong> “배송비 3,000원 별도”라는 문구 하나로 구매를 포기하는 고객이 생기므로, 실제로는 무료배송이 더 많이 팔리는 경우가 많습니다.</p>
+
+<p>현실적인 절충은 <strong>무료배송 기준선</strong>을 두는 것입니다. “2만 원 이상 무료배송”으로 설정하면 12,000원 상품은 배송비를 받고, 두 개를 사면 무료가 됩니다. 객단가가 올라가고 배송비 부담은 묶음으로 상쇄됩니다.</p>
+
+<h2 id="bundle">묶음 판매로 배송비 나누기</h2>
+
+<p>15,000원 상품 2개를 각각 파는 것과 27,900원 묶음으로 파는 것을 비교합니다.</p>
+
+<table>
+<thead><tr><th>방식</th><th class="num">매출</th><th class="num">원가·포장</th><th class="num">배송</th><th class="num">수수료</th><th class="num">순수익</th></tr></thead>
+<tbody>
+<tr><td>개별 2건</td><td class="num">30,000</td><td class="num">12,800</td><td class="num">5,600</td><td class="num">3,564</td><td class="num">8,036</td></tr>
+<tr><td>묶음 1건</td><td class="num">27,900</td><td class="num">12,500</td><td class="num">2,800</td><td class="num">3,314</td><td class="num">9,286</td></tr>
+</tbody>
+</table>
+
+<p>묶음은 2,100원 싸게 팔았는데도 순수익이 <strong>1,250원 더 많습니다</strong>. 배송비를 한 번만 내고, 포장도 하나로 처리하기 때문입니다. 고객은 7% 할인을 받고, 판매자는 더 남깁니다. 묶음 판매가 양쪽에 이득인 이유입니다.</p>
+
+<h2 id="packing">포장비를 줄이는 방법</h2>
+
+<ol>
+<li><strong>박스 규격 통일</strong> — 여러 규격을 쓰면 단가가 올라갑니다. 2~3종으로 줄이면 100개 단위 구매 단가가 내려갑니다.</li>
+<li><strong>완충재 교체</strong> — 에어캡 대신 종이 완충재를 쓰면 비용과 부피가 함께 줄어듭니다. 부피가 줄면 택배비도 내려갑니다.</li>
+<li><strong>동봉 카드는 QR로</strong> — 종이 카드 대신 QR 한 장으로 사용 가이드·리뷰 안내를 연결하면 인쇄비와 무게를 줄일 수 있습니다.</li>
+<li><strong>택배 계약 단가 확인</strong> — 월 물량이 100건을 넘으면 계약 단가를 재협상할 수 있습니다. 100원 차이가 1,000건에 10만 원입니다.</li>
+<li><strong>포장은 “비용”이 아니라 “경험”으로</strong> — 과한 포장은 마진을 먹지만, 지나치게 허술하면 반품이 늘어 더 손해입니다. 반품률과 포장비를 함께 보며 최적점을 찾으세요.</li>
+</ol>
+
+<div class="callout warn">
+<strong>계산 기준</strong> — 수수료는 쿠팡 패션잡화 기준 요율 10.5%에 부가세를 반영한 11.88%로 계산했습니다. 배송 수수료율, 왕복 배송비, 반품 처리비는 설명을 위한 가정값입니다. 실제 택배 단가와 반품률은 판매자센터와 택배사 계약 조건에서 확인해 넣으세요.
+</div>
+
+<h2 id="faq">자주 묻는 질문</h2>
+
+<div class="faq-item">
+<h3>손익분기 판매가는 어떻게 계산하나요?</h3>
+<p>(원가 + 포장비 + 배송 부담 + 반품 기대 손실) ÷ (1 − 실효 수수료율)입니다. 원가 6,000원, 포장 400원, 배송 2,800원, 수수료 11.88%라면 10,440원이 손익분기입니다.</p>
+</div>
+<div class="faq-item">
+<h3>반품률은 어떻게 반영하나요?</h3>
+<p>반품률 ÷ (1 − 반품률) × 반품 1건 손실을 건당 비용으로 넣습니다. 반품률 10%, 반품 1건 손실 6,500원이면 건당 722원입니다.</p>
+</div>
+<div class="faq-item">
+<h3>무료배송이 유리한가요, 유료배송이 유리한가요?</h3>
+<p>수수료만 보면 유료배송이 조금 유리합니다(15,000원 상품에서 약 257원). 하지만 전환율이 떨어지므로, 실제로는 “2만 원 이상 무료배송” 같은 기준선을 두는 방식이 가장 안정적입니다.</p>
+</div>
+<div class="faq-item">
+<h3>묶음 상품은 할인해도 남나요?</h3>
+<p>배송비와 포장비를 한 번만 쓰기 때문에, 7% 정도 할인해도 개별 2건보다 순수익이 많습니다. 위 예시에서는 2,100원 할인에도 1,250원 더 남았습니다.</p>
+</div>
+
+<!-- 광고 자리 — AdSense 승인 후 아래 주석을 해제하세요.
+<div class="ad-slot" aria-label="광고">
+  <ins class="adsbygoogle" style="display:block"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000"
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+-->
+<a class="cta" href="../index.html"><strong>💸 이 글의 공식을 계산기로 바로 확인하기</strong><span>플랫폼을 고르고 금액만 넣으면 수수료·정산금·순수익이 즉시 나옵니다. 목표 순수익에서 판매가를 역산할 수도 있습니다.</span></a><div class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="reverse-margin.html">역마진 피하는 판매가 역산 공식: 목표 순수익에서 가격 거꾸로 계산하기</a></li><li><a href="coupang-fee.html">쿠팡 마켓플레이스 카테고리 수수료와 마진율 계산법</a></li><li><a href="first-review.html">초기 셀러 첫 리뷰·가격 전략: 리뷰 1건의 값을 계산하기</a></li></ul></div></article></main>
+<footer class="site-footer"><div class="wrap"><nav><a href="../index.html">마진 계산기</a><a href="../guides/index.html">가이드</a><a href="../about.html">사이트 소개</a><a href="../contact.html">문의</a><a href="../privacy.html">개인정보처리방침</a></nav><p>© 2026 셀러·프리랜서 마진 계산기. 모든 계산 결과와 가이드는 참고용이며, 실제 정산 금액은 각 플랫폼의 정산 내역을 기준으로 합니다.</p><p>수수료·세금 기준일: 2026년 12월 · 광고: 현재 게재하지 않음 · 문의: GitHub 이슈</p></div></footer>
+</body>
+</html>

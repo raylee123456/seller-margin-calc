@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>부가세 포함·별도 계산 헷갈리지 않는 법 — 공급가액과 공급대가</title>
+<meta name="description" content="33,000원에서 10%를 빼면 29,700원이지만 실제 공급가액은 30,000원입니다. 포함↔별도 변환 공식, 일반과세자와 간이과세자의 부가세 차이, 플랫폼별 VAT 표기 방식, 마진 계산 세 가지 원칙과 흔한 실수 6가지를 정리합니다." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="author" content="셀러·프리랜서 마진 계산기" />
+<link rel="canonical" href="https://raylee123456.github.io/seller-margin-calc/guides/vat-included.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="셀러·프리랜서 마진 계산기" />
+<meta property="og:title" content="부가세 포함·별도 계산 헷갈리지 않는 법: 공급가액과 공급대가 구분" />
+<meta property="og:description" content="33,000원에서 10%를 빼면 29,700원이지만 실제 공급가액은 30,000원입니다. 포함↔별도 변환 공식, 일반과세자와 간이과세자의 부가세 차이, 플랫폼별 VAT 표기 방식, 마진 계산 세 가지 원칙과 흔한 실수 6가지를 정리합니다." />
+<meta property="og:url" content="https://raylee123456.github.io/seller-margin-calc/guides/vat-included.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="부가세 포함·별도 계산 헷갈리지 않는 법: 공급가액과 공급대가 구분" />
+<meta name="twitter:description" content="33,000원에서 10%를 빼면 29,700원이지만 실제 공급가액은 30,000원입니다. 포함↔별도 변환 공식, 일반과세자와 간이과세자의 부가세 차이, 플랫폼별 VAT 표기 방식, 마진 계산 세 가지 원칙과 흔한 실수 6가지를 정리합니다." />
+<meta name="theme-color" content="#0f766e" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../assets/style.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"부가세 포함·별도 계산 헷갈리지 않는 법: 공급가액과 공급대가 구분","name":"부가세 포함·별도 계산 헷갈리지 않는 법 — 공급가액과 공급대가","description":"33,000원에서 10%를 빼면 29,700원이지만 실제 공급가액은 30,000원입니다. 포함↔별도 변환 공식, 일반과세자와 간이과세자의 부가세 차이, 플랫폼별 VAT 표기 방식, 마진 계산 세 가지 원칙과 흔한 실수 6가지를 정리합니다.","inLanguage":"ko-KR","url":"https://raylee123456.github.io/seller-margin-calc/guides/vat-included.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://raylee123456.github.io/seller-margin-calc/guides/vat-included.html"},"datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"셀러·프리랜서 마진 계산기"},"publisher":{"@type":"Organization","name":"셀러·프리랜서 마진 계산기"},"articleSection":"부가세·세금"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://raylee123456.github.io/seller-margin-calc/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://raylee123456.github.io/seller-margin-calc/guides/index.html"},{"@type":"ListItem","position":3,"name":"부가세 포함·별도 계산 헷갈리지 않는 법: 공급가액과 공급대가 구분","item":"https://raylee123456.github.io/seller-margin-calc/guides/vat-included.html"}]}</script>
+
+<!-- ────────────────────────────────────────────────────────────────
+     Google AdSense 승인 후 사용할 코드 자리입니다.
+     승인되면 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 발급받은
+     퍼블리셔 ID로 바꿔 주세요. (승인 전에는 어떤 광고 코드도 넣지 않습니다)
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+        crossorigin="anonymous"></script>
+     ──────────────────────────────────────────────────────────────── -->
+</head>
+<body>
+<header class="site-nav"><div class="wrap"><a class="brand" href="../index.html">💸 셀러 마진 계산기</a><a class="nav-link" href="../index.html">계산기</a><a class="nav-link" href="../guides/index.html" aria-current="page">가이드</a><a class="nav-link" href="../about.html">소개</a><a class="nav-link" href="../contact.html">문의</a></div></header>
+<main class="wrap"><article class="article"><div class="crumbs"><a href="../index.html">홈</a> › <a href="../guides/index.html">가이드</a> › <span>부가세 포함·별도 계산 헷갈리지 않는 법: 공급가액과 공급대가 구분</span></div><h1 class="art-title">부가세 포함·별도 계산 헷갈리지 않는 법: 공급가액과 공급대가 구분</h1><div class="art-meta">기준일 <strong>2026년 12월 17일</strong> · 읽는 시간 약 5분 · <strong>셀러·프리랜서 마진 계산기</strong> 편집</div><p class="lede">“부가세 포함 33,000원”과 “부가세 별도 30,000원”은 고객이 내는 돈이 같습니다. 그런데 이 둘을 섞어서 마진을 계산하면 <strong>10%가 통째로 어긋납니다</strong>. 셀러가 가장 자주 하는 계산 실수가 여기서 나옵니다. 포함과 별도를 구분하는 규칙은 세 줄이면 충분합니다.</p>
+
+<div class="toc">
+<p>이 글에서 다루는 것</p>
+<ol>
+<li>세 단어만 알면 끝난다</li>
+<li>포함 ↔ 별도 변환 공식</li>
+<li>부가세는 “내 돈”이 아니다 — 과세 유형별 차이</li>
+<li>플랫폼별 표기 방식</li>
+<li>마진 계산 세 가지 원칙</li>
+<li>같은 상품, 과세 유형별로 얼마 남나</li>
+<li>자주 하는 실수 6가지</li>
+</ol>
+</div>
+
+<h2 id="words">세 단어만 알면 끝난다</h2>
+
+<table>
+<thead><tr><th>용어</th><th>뜻</th><th>33,000원 예시</th></tr></thead>
+<tbody>
+<tr><td>공급가액</td><td>부가세를 뺀 순수한 물건값·용역대가</td><td>30,000원</td></tr>
+<tr><td>세액</td><td>공급가액의 10%</td><td>3,000원</td></tr>
+<tr><td>공급대가</td><td>공급가액 + 세액 = 고객이 실제로 내는 돈</td><td>33,000원</td></tr>
+</tbody>
+</table>
+
+<p>“부가세 포함”은 공급대가로 말한 것이고, “부가세 별도”는 공급가액으로 말한 것입니다. 판매자끼리 거래할 때는 별도(공급가액)로 이야기하는 관행이 있고, 소비자 대상 가격은 포함으로 표시하는 것이 일반적입니다. 이 차이를 모르면 같은 30,000원인데 한쪽은 10% 싸게 생각하게 됩니다.</p>
+
+<h2 id="convert">포함 ↔ 별도 변환 공식</h2>
+
+<div class="formula">포함 → 별도:  공급가액 = 공급대가 ÷ 1.1
+별도 → 포함:  공급대가 = 공급가액 × 1.1</div>
+
+<table>
+<thead><tr><th>공급대가(포함)</th><th class="num">공급가액(별도)</th><th class="num">세액</th></tr></thead>
+<tbody>
+<tr><td>11,000원</td><td class="num">10,000원</td><td class="num">1,000원</td></tr>
+<tr><td>33,000원</td><td class="num">30,000원</td><td class="num">3,000원</td></tr>
+<tr><td>59,900원</td><td class="num">54,454원</td><td class="num">5,446원</td></tr>
+<tr><td>1,100,000원</td><td class="num">1,000,000원</td><td class="num">100,000원</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+<strong>“10%를 빼면 된다”는 틀렸습니다.</strong> 33,000원에서 10%인 3,300원을 빼면 29,700원이 나오는데, 정답은 30,000원입니다. 포함 금액에서 세액을 구할 때는 <strong>÷ 11 × 1</strong>(또는 ÷ 1.1)로 계산해야 합니다. 3,000건을 처리하면 이 300원 차이가 90만 원이 됩니다.
+</div>
+
+<h2 id="notmine">부가세는 “내 돈”이 아니다 — 과세 유형별 차이</h2>
+
+<p>일반과세 사업자에게 부가세는 <strong>잠시 맡아 두는 돈</strong>입니다. 고객에게 3,000원을 더 받아 두었다가, 매입 때 낸 부가세를 빼고 나머지를 국가에 냅니다. 그래서 마진을 계산할 때 부가세는 매출도 비용도 아닙니다. <strong>통과하는 항목</strong>입니다.</p>
+
+<p>반면 간이과세자는 계산 방식이 다릅니다. 매출의 공급대가에 업종별 부가가치율(15~40%)을 곱해 세금을 내므로, 부가세가 사실상 매출의 일부처럼 작동합니다. 그리고 연 매출 4,800만 원 미만이면 부가세 납부가 면제됩니다.</p>
+
+<table>
+<thead><tr><th>구분</th><th>일반과세자</th><th>간이과세자</th></tr></thead>
+<tbody>
+<tr><td>대상</td><td>직전 연도 공급대가 1억 400만 원 이상</td><td>1억 400만 원 미만 개인사업자</td></tr>
+<tr><td>세율</td><td>10%</td><td>공급대가 × 업종별 부가가치율(15~40%) × 10%</td></tr>
+<tr><td>매입 공제</td><td>매입세액 전액</td><td>매입 공급대가의 0.5%</td></tr>
+<tr><td>환급</td><td>가능</td><td>없음</td></tr>
+<tr><td>신고</td><td>연 2회(1월·7월)</td><td>연 1회(1월 25일)</td></tr>
+<tr><td>납부 면제</td><td>없음</td><td>연 공급대가 4,800만 원 미만</td></tr>
+</tbody>
+</table>
+
+<h2 id="platform">플랫폼별 표기 방식</h2>
+
+<p>플랫폼마다 부가세를 포함해 표시하는지, 별도로 표시하는지가 다릅니다. 이 표를 외워 두면 안내문을 읽을 때 덜 헷갈립니다.</p>
+
+<table>
+<thead><tr><th>플랫폼</th><th>판매가 표기</th><th>수수료 부가세</th></tr></thead>
+<tbody>
+<tr><td>크몽</td><td>고객 결제가는 부가세 포함</td><td>수수료에 10% 별도 부과(사업자는 매입공제 가능)</td></tr>
+<tr><td>스마트스토어</td><td>고객 결제가는 부가세 포함</td><td>주문관리 수수료는 <strong>VAT 포함</strong>, 판매 수수료는 <strong>VAT 별도</strong></td></tr>
+<tr><td>쿠팡</td><td>고객 결제가는 부가세 포함</td><td>정산서에 수수료와 부가세가 나뉘어 표시</td></tr>
+<tr><td>직접 계약(외주)</td><td>계약서에 “별도” 또는 “포함” 명시 필요</td><td>—</td></tr>
+</tbody>
+</table>
+
+<p>스마트스토어가 특히 헷갈리는 이유가 이것입니다. 같은 화면에서 주문관리 수수료는 1.947%(VAT 포함)라고 쓰고, 판매 수수료는 2.73%(VAT 별도)라고 씁니다. 두 값을 그냥 더하면 실제보다 0.27%포인트 낮게 계산됩니다. <a href="smartstore-fee.html">스마트스토어 수수료 구조</a>에서 실제 계산 예시를 확인할 수 있습니다.</p>
+
+<h2 id="principles">마진 계산 세 가지 원칙</h2>
+
+<h3 id="p1">원칙 1 — 한쪽 기준으로 통일한다</h3>
+<p>매출은 포함으로, 원가는 별도로 섞어 쓰면 반드시 틀립니다. 개인적으로는 <strong>모두 포함(현금 기준)</strong>으로 통일하는 것을 권합니다. 통장에 실제로 드나드는 금액과 같아서 검산이 쉽습니다.</p>
+
+<h3 id="p2">원칙 2 — 수수료의 부가세를 반영한다</h3>
+<p>쿠팡 10.5%, 스마트스토어 판매 수수료 2.73%는 VAT 별도입니다. 현금 유출 기준으로는 × 1.1을 해야 실제 나가는 돈이 됩니다. 사업자라면 이 부가세를 매입세액으로 돌려받지만, <strong>현금은 먼저 나가고 환급은 분기마다</strong> 돌아옵니다. 자금 계획에는 나간 금액으로 잡는 편이 안전합니다.</p>
+
+<h3 id="p3">원칙 3 — 부가세 납부액을 따로 적립한다</h3>
+<p>받은 부가세는 내 돈이 아닙니다. 매출의 10% 중 매입 부가세를 뺀 금액을 별도 통장에 옮겨 두는 습관이 있으면, 신고 월에 자금이 마르는 일이 없습니다.</p>
+
+<div class="formula">납부 예상액 = 매출세액(매출 공급가액 × 10%) − 매입세액(매입 공급가액 × 10%)
+예: 매출 1,100만 원(포함) → 매출세액 100만 원
+    매입 550만 원(포함)  → 매입세액 50만 원
+    납부 예상액 50만 원 (신고월에 준비해야 할 현금)</div>
+
+<h2 id="compare">같은 상품, 과세 유형별로 얼마 남나</h2>
+
+<p>고객 결제가 33,000원, 매입가(부가세 포함) 15,000원인 소매 상품을 팔 때 실제로 남는 돈입니다.</p>
+
+<table>
+<thead><tr><th>과세 유형</th><th class="num">받은 돈</th><th class="num">매입 지출</th><th class="num">부가세 납부</th><th class="num">실질 이익</th></tr></thead>
+<tbody>
+<tr><td>일반과세자</td><td class="num">33,000</td><td class="num">15,000</td><td class="num">1,636</td><td class="num">16,364</td></tr>
+<tr><td>간이과세자(과세)</td><td class="num">33,000</td><td class="num">15,000</td><td class="num">420</td><td class="num">17,580</td></tr>
+<tr><td>간이과세자(4,800만 원 미만, 납부 면제)</td><td class="num">33,000</td><td class="num">15,000</td><td class="num">0</td><td class="num">18,000</td></tr>
+</tbody>
+</table>
+
+<p>일반과세자 계산은 이렇습니다. 매출 공급가액 30,000원 × 10% = 3,000원이 매출세액, 매입 공급가액 13,636원 × 10% = 1,364원이 매입세액입니다. 차액 1,636원을 냅니다. 간이과세자(소매업, 부가가치율 15%)는 공급대가 33,000원 × 15% × 10% = 495원에서 매입 공급대가의 0.5%(75원)를 빼 420원을 냅니다.</p>
+
+<p>이 표만 보면 “간이가 무조건 유리하다”고 느껴집니다. 하지만 간이과세자는 매입 부가세를 전액 공제받지 못하고, 거래처가 사업자일 때 세금계산서를 발급할 수 없는 경우가 있어 B2B 거래에서 불리합니다. <a href="business-tax-checklist.html">사업자등록 전후 세금·정산 체크리스트</a>에서 선택 기준을 다룹니다.</p>
+
+<h2 id="mistakes">자주 하는 실수 6가지</h2>
+
+<ul>
+<li><strong>포함 금액에서 10%를 그냥 빼기</strong> — 33,000원의 10%는 3,300원이지만 실제 세액은 3,000원입니다. ÷ 1.1로 계산하세요.</li>
+<li><strong>마진율을 공급대가로 나누기</strong> — 부가세를 포함한 금액으로 마진율을 계산하면 실제보다 낮게 나옵니다. 반대로 공급가액으로 나누면 높게 나옵니다. 어느 쪽이든 <strong>일관되게</strong> 써야 비교가 됩니다.</li>
+<li><strong>수수료 부가세를 비용에 안 넣기</strong> — 쿠팡 10.5%는 11.55%로 봐야 실제 현금이 맞습니다.</li>
+<li><strong>3.3%와 10%를 같은 것으로 보기</strong> — 원천징수 3.3%는 소득세, 부가세 10%는 거래세입니다. 성격도 신고 절차도 다릅니다.</li>
+<li><strong>간이과세자인데 세금계산서를 발급하려 하기</strong> — 직전 연도 공급대가 4,800만 원 미만 간이과세자는 세금계산서를 발급할 수 없습니다. 거래처가 요구하면 곤란해지므로 미리 확인해야 합니다.</li>
+<li><strong>면세 상품을 과세로 착각</strong> — 종이책은 면세지만 <strong>전자책(PDF)은 과세</strong>입니다. 같은 콘텐츠라도 형태에 따라 부가세 취급이 달라집니다.</li>
+</ul>
+
+<div class="callout warn">
+<strong>계산 기준</strong> — 부가세율 10%, 간이과세 기준(직전 연도 공급대가 1억 400만 원), 납부 면제 기준(4,800만 원), 업종별 부가가치율은 부가가치세법과 국세청 안내를 기준으로 정리했습니다. 세법과 플랫폼 표기 방식은 바뀔 수 있으므로, 신고 직전에는 홈택스와 세무 전문가의 안내를 확인하세요. 이 글은 일반적인 계산 예시이며 세무 자문이 아닙니다.
+</div>
+
+<h2 id="faq">자주 묻는 질문</h2>
+
+<div class="faq-item">
+<h3>33,000원짜리 상품의 부가세는 얼마인가요?</h3>
+<p>3,000원입니다. 33,000 ÷ 1.1 = 30,000원이 공급가액, 차액 3,000원이 세액입니다. 3,300원이 아닙니다.</p>
+</div>
+<div class="faq-item">
+<h3>부가세 별도 30,000원과 포함 33,000원은 같은 건가요?</h3>
+<p>고객이 내는 돈은 같습니다. 하지만 공급가액 기준 매출은 30,000원으로 같고, 사업자가 실제로 손에 쥐는 돈은 30,000원입니다. 33,000원이 이익이라고 착각하면 10%를 과대평가합니다.</p>
+</div>
+<div class="faq-item">
+<h3>간이과세자는 부가세를 안 내도 되나요?</h3>
+<p>연 공급대가가 4,800만 원 미만이면 납부가 면제됩니다. 다만 신고는 해야 하고, 면제 기준을 넘으면 공급대가 × 부가가치율 × 10%를 냅니다.</p>
+</div>
+<div class="faq-item">
+<h3>수수료에 붙은 부가세는 어디로 가나요?</h3>
+<p>플랫폼이 국가에 납부합니다. 사업자는 플랫폼이 발행한 세금계산서로 매입세액 공제를 받아 돌려받습니다. 개인(사업자 미등록)은 공제받지 못합니다.</p>
+</div>
+
+<!-- 광고 자리 — AdSense 승인 후 아래 주석을 해제하세요.
+<div class="ad-slot" aria-label="광고">
+  <ins class="adsbygoogle" style="display:block"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000"
+       data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+-->
+<a class="cta" href="../index.html"><strong>💸 이 글의 공식을 계산기로 바로 확인하기</strong><span>플랫폼을 고르고 금액만 넣으면 수수료·정산금·순수익이 즉시 나옵니다. 목표 순수익에서 판매가를 역산할 수도 있습니다.</span></a><div class="related"><h2>함께 읽으면 좋은 글</h2><ul><li><a href="smartstore-fee.html">스마트스토어 수수료 구조: 주문관리 수수료와 판매 수수료를 나눠 계산하기</a></li><li><a href="business-tax-checklist.html">사업자등록 전후 세금·정산 체크리스트: 간이과세와 일반과세 선택</a></li><li><a href="reverse-margin.html">역마진 피하는 판매가 역산 공식: 목표 순수익에서 가격 거꾸로 계산하기</a></li></ul></div></article></main>
+<footer class="site-footer"><div class="wrap"><nav><a href="../index.html">마진 계산기</a><a href="../guides/index.html">가이드</a><a href="../about.html">사이트 소개</a><a href="../contact.html">문의</a><a href="../privacy.html">개인정보처리방침</a></nav><p>© 2026 셀러·프리랜서 마진 계산기. 모든 계산 결과와 가이드는 참고용이며, 실제 정산 금액은 각 플랫폼의 정산 내역을 기준으로 합니다.</p><p>수수료·세금 기준일: 2026년 12월 · 광고: 현재 게재하지 않음 · 문의: GitHub 이슈</p></div></footer>
+</body>
+</html>
