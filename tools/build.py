@@ -242,7 +242,7 @@ def head(p):
 <meta name="twitter:description" content="{htmllib.escape(desc)}" />
 <meta name="theme-color" content="#0f766e" />
 <link rel="icon" href="{asset(slug, 'assets/favicon.svg')}" type="image/svg+xml" />
-<link rel="stylesheet" href="{asset(slug, 'assets/style.css')}" />
+<link rel="stylesheet" href="{asset(slug, 'assets/style.css')}?v=20261217" />
 <script type="application/ld+json">{ld_json}</script>
 <script type="application/ld+json">{crumb_json}</script>
 {ADSENSE_HEAD}</head>
