@@ -37,7 +37,7 @@ fi
 echo "== 4) 공개 URL 응답 확인 ($URL) =="
 i=1
 while [ "$i" -le 20 ]; do
-  CODE=$(curl -s -o /dev/null -w '%{http_code}' -L "$URL")
+  CODE=$(curl -s --max-time 10 -o /dev/null -w '%{http_code}' -L "$URL")
   echo "  시도 $i: HTTP $CODE"
   if [ "$CODE" = "200" ]; then
     echo "DONE: $URL (HTTP 200)"
