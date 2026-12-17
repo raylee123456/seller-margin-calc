@@ -342,6 +342,7 @@
 <script>
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+  const negFmt = (n) => (Math.round(n) > 0 ? "-" + fmt(n) : fmt(0));
   const MAX_COMPARE = 10;
 
   const store = {
@@ -520,9 +521,9 @@
 
     $("rSaleLabel").textContent = mode === "reverse" ? "추천 판매가" : "판매가";
     $("rSale").textContent = fmt(salePrice);
-    $("rFee").textContent = "-" + fmt(fee);
+    $("rFee").textContent = negFmt(fee);
     $("rPayout").textContent = fmt(payout);
-    $("rCost").textContent = "-" + fmt(totalCost);
+    $("rCost").textContent = negFmt(totalCost);
     $("rProfit").textContent = fmt(profit);
     $("platNote").textContent = note;
 
@@ -639,7 +640,7 @@
       const cells = [
         { text: name + (row.detail ? "\n" + row.detail : ""), cls: "cmp-name" },
         { text: fmt(row.price), cls: "num" },
-        { text: "-" + fmt(row.fee), cls: "num" },
+        { text: negFmt(row.fee), cls: "num" },
         { text: fmt(row.profit), cls: "num" + (row.profit < 0 ? " neg" : "") },
         { text: row.margin.toFixed(1) + "%", cls: "num" + (row.margin < 0 ? " neg" : "") }
       ];
