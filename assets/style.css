@@ -509,6 +509,7 @@ h1 {
 }
 .guide-card:hover { border-color: var(--accent); }
 .guide-card .tag {
+  display: block;
   font-size: 11px;
   font-weight: 700;
   color: var(--accent);
@@ -521,7 +522,7 @@ h1 {
   margin: 4px 0;
   letter-spacing: -0.01em;
 }
-.guide-card .d { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.guide-card .d { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
 
 .section-title {
   font-size: 16px;
