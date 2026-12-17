@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>셀러·프리랜서 마진 계산기 — 크몽·스마트스토어·쿠팡 수수료와 실수령액 계산</title>
-<meta name="description" content="판매가를 넣으면 크몽·스마트스토어·쿠팡 수수료와 부가세를 뺀 실제 정산금·순수익·마진율을 바로 계산합니다. 목표 순수익에서 판매가를 역산할 수도 있습니다. 회원가입 없이 무료." />
+<title>셀러·프리랜서 마진 계산기 — 크몽·스마트스토어·쿠팡·배달앱·리셀 수수료와 실수령액 계산</title>
+<meta name="description" content="판매가를 넣으면 크몽·스마트스토어·쿠팡·배달앱(배민·쿠팡이츠)·리셀(당근·번개장터) 수수료와 부가세를 뺀 실제 정산금·순수익·마진율을 바로 계산합니다. 목표 순수익에서 판매가 역산, 여러 상품 비교표, 결과 복사까지 무료." />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <meta name="author" content="셀러·프리랜서 마진 계산기" />
 <link rel="canonical" href="https://raylee123456.github.io/seller-margin-calc/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="셀러·프리랜서 마진 계산기" />
 <meta property="og:title" content="셀러·프리랜서 마진 계산기 — 수수료·부가세 뺀 실수령액 계산" />
-<meta property="og:description" content="크몽·스마트스토어·쿠팡 수수료와 부가세를 반영한 실제 정산금과 순수익을 계산합니다. 목표 순수익에서 판매가 역산도 가능합니다." />
+<meta property="og:description" content="크몽·스마트스토어·쿠팡·배달앱·리셀 수수료와 부가세를 반영한 실제 정산금과 순수익을 계산합니다. 목표 순수익에서 판매가 역산과 상품 비교표도 제공합니다." />
 <meta property="og:url" content="https://raylee123456.github.io/seller-margin-calc/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary" />
@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="assets/style.css" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"셀러·프리랜서 마진 계산기","url":"https://raylee123456.github.io/seller-margin-calc/","description":"크몽·스마트스토어·쿠팡 수수료와 부가세를 반영한 실수령액·순수익 계산 및 판매가 역산 도구","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true}
+{"@context":"https://schema.org","@type":"WebApplication","name":"셀러·프리랜서 마진 계산기","url":"https://raylee123456.github.io/seller-margin-calc/","description":"크몽·스마트스토어·쿠팡·배달앱·리셀 수수료와 부가세를 반영한 실수령액·순수익 계산 및 판매가 역산 도구","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"셀러·프리랜서 마진 계산기","url":"https://raylee123456.github.io/seller-margin-calc/","inLanguage":"ko-KR"}
@@ -46,7 +46,7 @@
   <header class="page-head">
     <div>
       <h1>💸 셀러·프리랜서 마진 계산기</h1>
-      <p class="sub">수수료·결제망·부가세까지 뺀 실제 정산금과 순수익을 바로 계산해요.</p>
+      <p class="sub">수수료·결제망·배달비·부가세까지 뺀 실제 정산금과 순수익을 바로 계산해요.</p>
     </div>
   </header>
 
@@ -62,6 +62,8 @@
         <button class="chip active" data-plat="kmong">크몽</button>
         <button class="chip" data-plat="smartstore">스마트스토어</button>
         <button class="chip" data-plat="coupang">쿠팡</button>
+        <button class="chip" data-plat="delivery">배달앱</button>
+        <button class="chip" data-plat="resell">리셀</button>
         <button class="chip" data-plat="custom">직접 입력</button>
       </div>
 
@@ -145,6 +147,56 @@
         </select>
       </div>
 
+      <div id="deliveryOpt" class="field" style="display:none;">
+        <label for="deliveryApp">
+          <span>배달앱 · 매출 구간</span>
+          <span class="hint">중개이용료 · VAT 별도</span>
+        </label>
+        <select id="deliveryApp" class="select-box">
+          <option value="baemin35" data-brokerage="7.8" data-delivery="3400" selected>배민배달 · 상위 35% 이내 (7.8%)</option>
+          <option value="baemin3550" data-brokerage="6.8" data-delivery="3100">배민배달 · 35% 초과~50% (6.8%)</option>
+          <option value="baemin5080" data-brokerage="6.8" data-delivery="2900">배민배달 · 50% 초과~80% (6.8%)</option>
+          <option value="baemin80" data-brokerage="2.0" data-delivery="2900">배민배달 · 하위 20% (2.0%)</option>
+          <option value="coupang35" data-brokerage="7.8" data-delivery="3400">쿠팡이츠 · 상위 35% 이내 (7.8%)</option>
+          <option value="coupang5080" data-brokerage="6.8" data-delivery="2900">쿠팡이츠 · 35% 초과~80% (6.8%)</option>
+          <option value="coupang80" data-brokerage="2.0" data-delivery="2900">쿠팡이츠 · 하위 20% (2.0%)</option>
+          <option value="yogiyo" data-brokerage="9.7" data-delivery="2900">요기요 배달 (9.7%)</option>
+          <option value="pickup" data-brokerage="6.8" data-delivery="0">배민픽업(포장) (6.8%, 배달비 없음)</option>
+        </select>
+        <div style="height:10px"></div>
+        <label for="deliveryFee">
+          <span>점주 부담 배달비</span>
+          <span class="hint">구간 선택 시 자동, 수정 가능</span>
+        </label>
+        <div class="input-box">
+          <input id="deliveryFee" type="number" inputmode="numeric" value="3400" min="0" step="100" />
+          <span class="unit">원</span>
+        </div>
+        <div style="height:10px"></div>
+        <label for="paymentRate">
+          <span>결제 수수료율</span>
+          <span class="hint">카드·간편결제 · VAT 별도</span>
+        </label>
+        <div class="input-box">
+          <input id="paymentRate" type="number" inputmode="decimal" value="3" min="0" max="20" step="0.1" />
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div id="resellOpt" class="field" style="display:none;">
+        <label for="resellMarket">
+          <span>리셀 플랫폼</span>
+          <span class="hint">판매자 부담 수수료</span>
+        </label>
+        <select id="resellMarket" class="select-box">
+          <option value="danggeun" data-rate="0" data-vat="0" selected>당근마켓 · 직거래·계좌이체 (0%)</option>
+          <option value="danggeun_safe" data-rate="0" data-vat="0">당근 안심결제 (판매자 0%, 구매자 3.3%)</option>
+          <option value="bunjang" data-rate="6" data-vat="0">번개장터 일반상점 (6%, VAT 포함)</option>
+          <option value="bunjang_pro" data-rate="8" data-vat="0">번개장터 프로상점 (6~10%, 기본 8%)</option>
+          <option value="kream" data-rate="6" data-vat="1">크림 KREAM (6%, VAT 별도)</option>
+        </select>
+      </div>
+
       <div id="customRateField" class="field" style="display:none;">
         <label for="customRate">
           <span>총 공제 수수료율</span>
@@ -195,9 +247,40 @@
         </div>
       </div>
 
+      <div class="btn-row">
+        <button class="action-btn" id="copyResult" type="button">📋 결과 복사</button>
+        <button class="action-btn accent" id="addCompare" type="button">＋ 비교표에 담기</button>
+      </div>
+
       <p class="note" id="platNote"></p>
     </section>
   </div>
+
+  <section class="card" id="compareCard" style="margin-top:14px;">
+    <div class="section-label" id="compareLabel">비교표 <span id="compareCount">0개</span></div>
+    <div id="compareEmpty" class="compare-empty">
+      계산한 결과를 <strong>＋ 비교표에 담기</strong>로 쌓으면 상품별 순수익·마진율을 나란히 볼 수 있어요. 이 브라우저에 자동 저장됩니다.
+    </div>
+    <div id="compareWrap" style="display:none;">
+      <table class="compare-table" id="compareTable">
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th class="num">판매가</th>
+            <th class="num">수수료</th>
+            <th class="num">순수익</th>
+            <th class="num">마진율</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+      <div class="btn-row" style="margin-top:10px;">
+        <button class="action-btn" id="copyCompare" type="button">📋 비교표 복사</button>
+        <button class="action-btn danger" id="clearCompare" type="button">비교표 비우기</button>
+      </div>
+    </div>
+  </section>
 
   <p class="note" style="margin-top:12px;">
     요율 기준일 2026년 12월 · 수수료의 부가세는 현금 유출 기준으로 포함했어요. 사업자는 매입세액 공제로 일부를 돌려받을 수 있습니다.
@@ -259,6 +342,7 @@
 <script>
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => Math.round(n).toLocaleString("ko-KR") + "원";
+  const MAX_COMPARE = 10;
 
   const store = {
     get(k, fallback) {
@@ -272,8 +356,28 @@
     }
   };
 
+  const PLAT_LABEL = {
+    kmong: "크몽",
+    smartstore: "스마트스토어",
+    coupang: "쿠팡",
+    delivery: "배달앱",
+    resell: "리셀",
+    custom: "직접 입력"
+  };
+
   let mode = store.get("mode", "forward");
   let plat = store.get("plat", "kmong");
+  let last = null;
+  let compare = [];
+  try {
+    compare = JSON.parse(store.get("compare", "[]"));
+    if (!Array.isArray(compare)) compare = [];
+  } catch { compare = []; }
+
+  function selectedOpt(id) {
+    const el = $(id);
+    return el && el.selectedOptions && el.selectedOptions[0] ? el.selectedOptions[0] : null;
+  }
 
   function calcFee(platform, price) {
     if (price <= 0) return { fee: 0, note: "" };
@@ -320,6 +424,32 @@
       };
     }
 
+    if (platform === "delivery") {
+      // 배달앱: 중개이용료 + 결제수수료(주문금액 기준) + 점주 부담 배달비, 세 항목 모두 부가세 별도
+      const opt = selectedOpt("deliveryApp");
+      const brokerage = opt ? Math.max(0, Number(opt.dataset.brokerage) || 0) : 0;
+      const delivery = Math.max(0, Number($("deliveryFee").value) || 0);
+      const payment = Math.max(0, Number($("paymentRate").value) || 0);
+      const base = price * (brokerage + payment) / 100 + delivery;
+      const total = base * 1.1;
+      const pct = (total / price * 100).toFixed(1);
+      return {
+        fee: total,
+        note: `배달앱 기준(총 약 ${pct}%): 중개이용료 ${brokerage.toFixed(1)}% + 결제 수수료 ${payment.toFixed(1)}% + 점주 부담 배달비 ${Math.round(delivery).toLocaleString("ko-KR")}원, 여기에 부가세 10%. 배민·쿠팡이츠는 2025년 상생요금제(7.8% / 6.8% / 2.0%) 기준이고 매출 구간에 따라 달라져요. 손님이 내는 배달팁·쿠폰 부담·광고비는 포함되지 않았어요.`
+      };
+    }
+
+    if (platform === "resell") {
+      const opt = selectedOpt("resellMarket");
+      const rate = opt ? Math.max(0, Number(opt.dataset.rate) || 0) : 0;
+      const vatMul = opt && opt.dataset.vat === "1" ? 1.1 : 1;
+      const total = price * rate / 100 * vatMul;
+      return {
+        fee: total,
+        note: `리셀 기준(${rate.toFixed(1)}%${vatMul > 1 ? " + VAT 10%" : ", VAT 포함"}): 당근마켓은 판매자 수수료가 없고(안심결제 시 구매자 3.3%), 번개장터 일반상점은 6%(번개머니 정산 시 2.5% 추가 지급), 크림은 5.5~6%(VAT 별도)에 기본 2,500원이 붙어요. 크림 기본 수수료 2,500원은 '기타 비용'에 더해 주세요.`
+      };
+    }
+
     const r = Math.max(0, Math.min(90, Number($("customRate").value) || 0)) / 100;
     return {
       fee: price * r,
@@ -349,7 +479,12 @@
     });
     $("smartstoreOpt").style.display = plat === "smartstore" ? "block" : "none";
     $("coupangOpt").style.display = plat === "coupang" ? "block" : "none";
+    $("deliveryOpt").style.display = plat === "delivery" ? "block" : "none";
+    $("resellOpt").style.display = plat === "resell" ? "block" : "none";
     $("customRateField").style.display = plat === "custom" ? "block" : "none";
+    $("rFeeLabel").textContent = plat === "delivery"
+      ? "수수료 + 배달비 (부가세 포함)"
+      : "플랫폼 수수료 (부가세 포함)";
 
     const mainVal = Math.max(0, Number($("mainAmount").value) || 0);
     const costVal = Math.max(0, Number($("costAmount").value) || 0);
@@ -383,6 +518,7 @@
       $("heroRate").textContent = `마진율 ${marginPct.toFixed(1)}%`;
     }
 
+    $("rSaleLabel").textContent = mode === "reverse" ? "추천 판매가" : "판매가";
     $("rSale").textContent = fmt(salePrice);
     $("rFee").textContent = "-" + fmt(fee);
     $("rPayout").textContent = fmt(payout);
@@ -399,9 +535,164 @@
       $("barCost").style.width = (cW / sum * 100) + "%";
       $("barFee").style.width = (fW / sum * 100) + "%";
     }
+
+    last = {
+      platform: plat,
+      mode,
+      price: salePrice,
+      fee,
+      payout,
+      cost: totalCost,
+      profit,
+      margin: marginPct,
+      detail: platformDetail()
+    };
   }
 
-  // Restore saved inputs
+  // 선택된 세부 조건을 짧은 문자열로 (복사·비교표용)
+  function platformDetail() {
+    if (plat === "smartstore") {
+      const o = selectedOpt("ssGrade");
+      const p = selectedOpt("ssPath");
+      return [o ? o.textContent.trim() : "", p ? p.textContent.trim() : ""].filter(Boolean).join(" · ");
+    }
+    if (plat === "coupang") {
+      const o = selectedOpt("coupangCat");
+      return o ? o.textContent.trim() : "";
+    }
+    if (plat === "delivery") {
+      const o = selectedOpt("deliveryApp");
+      const fee = Math.max(0, Number($("deliveryFee").value) || 0);
+      const pay = Math.max(0, Number($("paymentRate").value) || 0);
+      return [o ? o.textContent.trim() : "", "배달비 " + Math.round(fee).toLocaleString("ko-KR") + "원",
+              "결제 " + pay + "%"].filter(Boolean).join(" · ");
+    }
+    if (plat === "resell") {
+      const o = selectedOpt("resellMarket");
+      return o ? o.textContent.trim() : "";
+    }
+    if (plat === "custom") {
+      return "총 공제 " + (Number($("customRate").value) || 0) + "%";
+    }
+    return "";
+  }
+
+  function summaryText() {
+    if (!last) return "";
+    const head = last.mode === "reverse" ? "추천 판매가" : "판매가";
+    const lines = [
+      `[셀러 마진 계산기] ${PLAT_LABEL[last.platform]}${last.detail ? " · " + last.detail : ""}`,
+      `${head} ${Math.round(last.price).toLocaleString("ko-KR")}원`,
+      `플랫폼 수수료 -${Math.round(last.fee).toLocaleString("ko-KR")}원`,
+      `정산 입금액 ${Math.round(last.payout).toLocaleString("ko-KR")}원`,
+      `원가·기타 비용 -${Math.round(last.cost).toLocaleString("ko-KR")}원`,
+      `→ 순수익 ${Math.round(last.profit).toLocaleString("ko-KR")}원 (마진율 ${last.margin.toFixed(1)}%)`,
+      `※ 요율 기준 2026년 12월 · 참고용`
+    ];
+    return lines.join("\n");
+  }
+
+  function copyText(text, btn, okLabel) {
+    const done = () => {
+      const original = btn.textContent;
+      btn.textContent = okLabel || "복사했어요 ✓";
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    };
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      } catch {
+        btn.textContent = "복사 실패 — 직접 선택해 주세요";
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  // ── 비교표 ──────────────────────────────────────────────
+  function saveCompare() {
+    store.set("compare", JSON.stringify(compare));
+  }
+
+  function renderCompare() {
+    const body = $("compareBody");
+    $("compareCount").textContent = compare.length + "개";
+    const has = compare.length > 0;
+    $("compareEmpty").style.display = has ? "none" : "block";
+    $("compareWrap").style.display = has ? "block" : "none";
+    body.innerHTML = "";
+    compare.forEach((row, i) => {
+      const tr = document.createElement("tr");
+      const name = PLAT_LABEL[row.platform] || row.platform;
+      const cells = [
+        { text: name + (row.detail ? "\n" + row.detail : ""), cls: "cmp-name" },
+        { text: fmt(row.price), cls: "num" },
+        { text: "-" + fmt(row.fee), cls: "num" },
+        { text: fmt(row.profit), cls: "num" + (row.profit < 0 ? " neg" : "") },
+        { text: row.margin.toFixed(1) + "%", cls: "num" + (row.margin < 0 ? " neg" : "") }
+      ];
+      cells.forEach((c) => {
+        const td = document.createElement("td");
+        td.className = c.cls;
+        td.textContent = c.text;
+        tr.appendChild(td);
+      });
+      const tdDel = document.createElement("td");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cmp-del";
+      btn.textContent = "✕";
+      btn.setAttribute("aria-label", name + " 행 삭제");
+      btn.addEventListener("click", () => {
+        compare.splice(i, 1);
+        saveCompare();
+        renderCompare();
+      });
+      tdDel.appendChild(btn);
+      tr.appendChild(tdDel);
+      body.appendChild(tr);
+    });
+  }
+
+  function addToCompare() {
+    if (!last) return;
+    if (compare.length >= MAX_COMPARE) {
+      compare.shift();
+    }
+    compare.push({
+      platform: last.platform,
+      detail: [last.detail, last.mode === "reverse" ? "역산" : ""].filter(Boolean).join(" · "),
+      price: last.price,
+      fee: last.fee,
+      profit: last.profit,
+      margin: last.margin
+    });
+    saveCompare();
+    renderCompare();
+    $("compareCard").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function compareText() {
+    if (!compare.length) return "";
+    const rows = compare.map((r) =>
+      `${PLAT_LABEL[r.platform] || r.platform}${r.detail ? " · " + r.detail : ""}\t판매가 ${Math.round(r.price).toLocaleString("ko-KR")}원\t수수료 ${Math.round(r.fee).toLocaleString("ko-KR")}원\t순수익 ${Math.round(r.profit).toLocaleString("ko-KR")}원\t마진율 ${r.margin.toFixed(1)}%`
+    );
+    return ["[셀러 마진 계산기] 비교표", ...rows, "※ 요율 기준 2026년 12월 · 참고용"].join("\n");
+  }
+
+  // ── 저장된 입력값 복원 ───────────────────────────────────
   $("mainAmount").value = store.get("mainAmount", "50000");
   $("costAmount").value = store.get("costAmount", "0");
   $("extraAmount").value = store.get("extraAmount", "0");
@@ -409,7 +700,12 @@
   $("ssGrade").value = store.get("ssGrade", "3.63");
   $("ssPath").value = store.get("ssPath", "2.73");
   $("coupangCat").value = store.get("coupangCat", "10.8");
+  $("deliveryApp").value = store.get("deliveryApp", "baemin35");
+  $("deliveryFee").value = store.get("deliveryFee", "3400");
+  $("paymentRate").value = store.get("paymentRate", "3");
+  $("resellMarket").value = store.get("resellMarket", "danggeun");
 
+  // ── 이벤트 ──────────────────────────────────────────────
   document.querySelectorAll(".mode-btn").forEach((b) => {
     b.addEventListener("click", () => {
       mode = b.dataset.mode;
@@ -436,20 +732,50 @@
     });
   });
 
-  ["mainAmount", "costAmount", "extraAmount", "customRate"].forEach((id) => {
+  ["mainAmount", "costAmount", "extraAmount", "customRate", "deliveryFee", "paymentRate"].forEach((id) => {
     $(id).addEventListener("input", () => {
       store.set(id, $(id).value);
       render();
     });
   });
 
-  ["ssGrade", "ssPath", "coupangCat"].forEach((id) => {
+  ["ssGrade", "ssPath", "coupangCat", "resellMarket"].forEach((id) => {
     $(id).addEventListener("change", () => {
       store.set(id, $(id).value);
       render();
     });
   });
 
+  $("deliveryApp").addEventListener("change", () => {
+    store.set("deliveryApp", $("deliveryApp").value);
+    const opt = selectedOpt("deliveryApp");
+    if (opt && opt.dataset.delivery !== undefined) {
+      $("deliveryFee").value = opt.dataset.delivery;
+      store.set("deliveryFee", opt.dataset.delivery);
+    }
+    render();
+  });
+
+  $("copyResult").addEventListener("click", () => {
+    if (!last) return;
+    copyText(summaryText(), $("copyResult"));
+  });
+
+  $("addCompare").addEventListener("click", addToCompare);
+
+  $("copyCompare").addEventListener("click", () => {
+    copyText(compareText(), $("copyCompare"));
+  });
+
+  $("clearCompare").addEventListener("click", () => {
+    if (!compare.length) return;
+    if (!window.confirm("비교표를 모두 비울까요?")) return;
+    compare = [];
+    saveCompare();
+    renderCompare();
+  });
+
+  renderCompare();
   render();
 </script>
 </body>
